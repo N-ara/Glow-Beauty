@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3 class="mb-3">Edit Product Price</h3>
+<p class="text-muted">{{ product['name'] }} - {{ product['brand'] }} ({{ product['shade'] }})</p>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="post" class="bg-white p-4 rounded shadow-sm" style="max-width: 400px;">
+    <div class="mb-3">
+        <label class="form-label">New Price (EGP)</label>
+        <input type="number" step="0.01" name="price" class="form-control" value="{{ product['price'] }}" autofocus>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Save Price</button>
+</form>
+{% endblock %}
